@@ -1,0 +1,1289 @@
+/* RESET BÁSICO */
+.imagen{
+    width: 150px;
+    height: auto;
+    margin-top: 20px;
+    margin-left: 50px;
+    margin-bottom: -30px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+/* 2. Tu barra ahora se alineará perfectamente a la derecha */
+.top-bar {
+    position: fixed; /* Mantiene la barra fija en la pantalla al hacer scroll */
+    top: 0;          /* La pega totalmente arriba */
+    left: 0;         /* La pega al borde izquierdo */
+    width: 100%;     /* Ocupa todo el ancho de la pantalla */
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Montserrat', sans-serif;
+    align-items: center;
+    padding: 10px 40px; /* Margen a los lados para que el logo no pegue al borde exacto */
+    background-color: #ffa500; /* Color naranja de tu barra */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 1. Contenedor principal del logo */
+.logo-container-animado {
+    display: flex;
+    align-items: center;
+    overflow: hidden; /* Oculta lo que sobresale */
+    text-decoration: none;
+    /* Duración de 4 segundos para que la animación sea suave y visible */
+    animation: expandirLogo 4s ease-in-out infinite;
+    max-width: 260px; /* Ancho máximo cuando está abierto completamente */
+}
+
+/* 2. Tamaños estables para las imágenes */
+.logo-simbolo {
+    height: 37px; /* Ajusta la altura de tu barra de navegación */
+    width: auto;
+    display: block;
+    flex-shrink: 0; /* Evita que las imágenes se deformen */
+}
+
+.logo-texto {
+    height: 27px; /* Ajusta la altura de tu barra de navegación */
+    width: auto;
+    display: block;
+    flex-shrink: 0; /* Evita que las imágenes se deformen */
+}
+
+/* 3. Separación entre el símbolo y el texto */
+.logo-texto {
+    margin-left: 5px;
+    /* Animación del texto sincronizada */
+    animation: aparecerTexto 4s ease-in-out infinite;
+}
+
+/* --- ANIMACIONES FLUIDAS --- */
+
+/* Hace que el contenedor pase de mostrar solo el símbolo a mostrar todo */
+@keyframes expandirLogo {
+    0%, 15% {
+        width: 45px; /* Ancho aproximado solo del símbolo (ajústalo si es necesario) */
+    }
+    40%, 60% {
+        width: 230px; /* Ancho total (símbolo + texto abierto) */
+    }
+    85%, 100% {
+        width: 45px; /* Vuelve a cerrarse */
+    }
+}
+
+/* Desvanece y desliza el texto de forma limpia */
+@keyframes aparecerTexto {
+    0%, 20% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    40%, 60% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    80%, 100% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+}
+
+/* Contenedor de la derecha */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    
+.top-link{
+    text-decoration: none;
+    color: #1a1919;
+    font-weight: bold;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.top-link:hover{
+    color: #5674f8;
+    transform: scale(1.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* UTILIDADES Y ESTILOS GLOBALES */
+.section-title {
+    text-align: center;
+    font-family: 'Lilita One', cursive; 
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    color: #000;
+    position: relative; 
+    display: inline-block; 
+    left: 50%;
+    transform: translateX(-50%); 
+}
+
+.section-title::after {
+    content: " ✨"; 
+    color: #ff1515; 
+    font-size: 1.8rem; 
+    margin-left: 10px; 
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* --- SÍMBOLOS PARA CADA ENLACE DE TU HTML --- */
+
+/* Símbolo para INICIO */
+.top-link[href="#inicio"]::before {
+    content: "🏠 ";
+}
+
+/* Símbolo para SOBRE MI */
+.top-link[href="#sobremi"]::before {
+    content: "👤 ";
+}
+
+/* Símbolo para FORMULARIO */
+.top-link[href="#formulario"]::before {
+    content: "📝 ";
+}
+
+/* Símbolo para SERVICIOS */
+.top-link[href="#servicios"]::before {
+    content: "💼 ";
+}
+
+/* Símbolo para TESTIMONIOS */
+.top-link[href="#testimonios"]::before {
+    content: "💬 ";
+}
+
+.menu-toggle {
+    display: none; /* Oculto en PC */
+}
+
+
+@media (max-width: 767px) {
+    /* Ocultamos por completo el logo animado en móviles si ya no se usa aquí */
+
+    /* Estado inicial: Barra negra fija arriba */
+    .top-bar {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 50px; 
+        background-color: rgb(252, 225, 19) !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* CRUCIAL: Separa los elementos a los extremos (Izquierda y Derecha) */
+        padding: 0 20px; /* Margen a los lados de la pantalla */
+        transition: all 0.5s ease; 
+        z-index: 1000;
+        box-sizing: border-box;
+    }
+
+    /* Estilo para el logo ubicado a la izquierda */
+    .top-bar .logo-text {
+        color: #ffffff;
+        font-weight: bold;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 18px;
+    }
+
+    /* Botón de las 3 barritas ubicado a la derecha */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px; 
+        height: 20px; 
+        cursor: pointer;
+        margin-right: 0; /* Quitamos el margen izquierdo anterior */
+    }
+
+    /* Definimos visualmente los spans (las 3 rayitas blancas) */
+    .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 3px;          
+        background-color: #100f0f; 
+        border-radius: 2px;
+    }
+    
+.top-link { 
+        display: none !important; 
+    }
+
+    /* ESTADO ACTIVO: Menú desplegado */
+    .top-bar.active {
+        width: 60% !important; /* Ancho cómodo para el menú */
+        height: 100vh;
+        background-color: rgb(255, 153, 0) !important;
+        flex-direction: column !important; /* Forzar contenedor principal en columna */
+        justify-content: center !important;
+        align-items: flex-start !important;
+        padding-left: 30px !important;
+    }
+
+    /* Forzamos que el contenedor de los enlaces sea una columna vertical pura */
+    .top-bar.active .nav-links {
+        display: flex !important;
+        flex-direction: column !important; /* Uno debajo de otro obligatoriamente */
+        align-items: flex-start !important;
+        justify-content: center !important;
+        width: 100% !important;
+        gap: 55px !important; /* Espacio limpio entre cada enlace */
+    }
+
+    /* Estilo de cada enlace dentro del menú desplegado */
+    .top-bar.active .top-link {
+        display: block !important;
+        width: 100% !important;              
+        padding: 5px 0 !important;
+        margin: 0 !important;
+        text-align: left !important;      
+        color: black !important;
+        font-weight: bold !important;
+        text-decoration: none !important;
+        font-size: 19px !important;
+    }
+    
+    /* Ocultar elementos que no deben verse al abrir el menú */
+    .top-bar.active .menu-toggle,
+    .top-bar.active .logo-container-animado {
+        display: none !important; 
+    }
+}
+
+
+#inicio{
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 500px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Oculta el checkbox físico */
+.radio-video {
+    display: none;
+}
+ 
+.videofondo{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    display: none; /* Ocultos por defecto, los manejamos abajo */
+}
+
+/* El primer video se muestra por defecto */
+.videofondo.video-1 {
+    display: block;
+}
+
+/* Estilo y posición de la flecha derecha */
+.flecha-der {
+    position: absolute;
+    top: 50%;
+    right: 25px;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    font-size: 30px;
+    padding: 8px 15px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    user-select: none;
+    display: none; /* Se ocultan por defecto y se muestran según el video activo */
+}
+.flecha-der:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+#video-1:checked ~ .v-1 { display: block; }
+#video-1:checked ~ .btn-v1 { display: block; }
+
+/* Cuando el video 2 está activo: muestra el video 2 y la flecha que salta al video 3 */
+#video-2:checked ~ .v-2 { display: block; }
+#video-2:checked ~ .btn-v2 { display: block; }
+
+/* Cuando el video 3 está activo: muestra el video 3 y la flecha que regresa al video 1 */
+#video-3:checked ~ .v-3 { display: block; }
+#video-3:checked ~ .btn-v3 { display: block; }
+
+.contenido{
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+ 
+.overlay{
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.377);
+    z-index: -1;
+}
+
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.2rem;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+}
+
+p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 500; /* Corrección de 'medium' a valor estándar */
+    font-style: normal;
+    line-height: 1.2;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    text-align: center;
+    margin-top: 60px;
+    color: #ffffff;
+}
+
+.btn-white {
+    background-color: #fff;
+    color: #000000;
+    border: none;
+    padding: 14px 50px;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif; 
+    font-weight: bold; 
+    font-size: 16px;
+    margin: 80px auto 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-white:hover {
+    transform: scale(1.05);
+    background-color: #3E5BFF;
+    color: #ffffff; /* Opcional: cambia el texto a blanco para que resalte con el azul */
+}
+
+/* LÓGICA CSS: Al hacer clic en la flecha (marcar el checkbox), se oculta el video 1 y aparece el video 2 */
+.toggle-video-checkbox:checked ~ .video-1 {
+    display: none;
+}
+
+.toggle-video-checkbox:checked ~ .video-2 {
+    display: block;
+}
+
+
+
+/* --- ADAPTACIÓN RESPONSIVE (MÓVIL) --- */
+@media (max-width: 767px) {
+    /* 1. Ajuste del contenedor principal */
+    #hero {
+        height: 500px; /* Altura modificada para móvil */
+        width: 100%;   /* Llenar ancho de pantalla */
+    }
+
+    /* 2. Ajuste del Título (H1) */
+    h1 {
+        font-size: 2.2rem; /* Tamaño reducido para no desbordar */
+        margin-top: 20px;  /* Menos margen superior */
+        padding: 0 10px;
+        ALIGN-ITEMS: center;
+        JUSTIFY-CONTENT: center;
+    }
+
+    /* 3. Ajuste del Párrafo */
+    p {
+        font-size: 17px;   /* Tamaño más legible */
+        margin-top: 15px;  /* Menos espacio entre H1 y P */
+        padding: 40px 20px;   /* Evita que el texto toque los bordes */
+    }
+
+    /* 4. Ajuste del Botón */
+    .btn-white {
+        padding: 12px 30px; /* Botón ligeramente más compacto */
+        font-size: 14px;
+        margin-top: 0;   /* Ajuste de margen para que no esté tan separado */
+    }
+}
+
+
+
+/* Sección principal */
+#sobremi {
+    display: flex;
+    flex-direction: column; /* Apila los elementos verticalmente por defecto en móvil */
+    justify-content: flex-start; /* Alinea los elementos hacia arriba */
+    align-items: center;
+    background-color: #152f85;
+    font-family: 'Montserrat', sans-serif; 
+    width: 100%;
+    max-width: 1200px;
+    min-height: 600px; /* Cambiado a min-height para que crezca si el texto es largo en móvil */
+    margin: 0 auto;
+    padding: 40px 4%; 
+    box-sizing: border-box;
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif; 
+    font-weight: 700; /* Corrección del peso de la fuente */
+    color: rgb(242, 240, 240); 
+    font-size: 40px; 
+    text-align: center;
+    margin-top: 4px;
+    margin-bottom: 30px; /* Espacio para separar el título de la imagen */
+    width: 100%;
+}
+
+/* Contenedor de la imagen */
+.sobre-mi-imagen {
+    margin-right: 0; /* Quitamos el margen derecho para móvil */
+    margin-bottom: 25px; /* Espacio entre la imagen y el párrafo */
+    flex-shrink: 0; 
+}
+
+.sobre-mi-imagen img {
+    width: 250px; /* Tamaño ligeramente más pequeño ideal para celulares */
+    height: 250px;
+    object-fit: cover; 
+    border-radius: 50%; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Contenedor del texto */
+.sobre-mi-texto {
+    max-width: 600px;
+    margin-left: 0; /* Quitamos el margen izquierdo */
+    text-align: center; /* Centramos el texto para que se vea bien en móvil */
+}
+
+.sobre-mi-texto p {
+    font-size: 16px;
+    color: #f9f5f5;
+    line-height: 1.4;
+}
+
+
+/* ==========================================
+   VERSION PC (Pantallas grandes: 768px en adelante)
+   ========================================== */
+@media (min-width: 768px) {
+    #sobremi {
+        flex-direction: row; /* Vuelve a colocar los elementos en fila (imagen izq / texto der) */
+        flex-wrap: wrap; /* Permite que el título ocupe su propia línea arriba */
+        justify-content: center;
+        align-items: center;
+        height: 600px;
+    }
+
+    .sobre-mi-imagen {
+        margin-right: 40px; /* Recupera el margen derecho hacia el texto */
+        margin-bottom: 0;
+    }
+
+    .sobre-mi-imagen img {
+        width: 350px; /* Recupera el tamaño grande de PC */
+        height: 350px;
+    }
+
+    .sobre-mi-texto {
+        margin-left: 20px;
+        text-align: left; /* El texto vuelve a alinearse a la izquierda en PC */
+    }
+}
+
+
+
+
+
+
+
+
+/* ================= SERVICIOS ================= */
+
+h3 {
+    font-family: 'Montserrat', sans-serif; 
+    font-weight: medium; 
+    color: rgb(242, 240, 240); /* Lo ponemos rojo para notar el cambio de inmediato */
+    font-size: 40px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 4px;
+}
+    
+#servicios {
+    padding: 80px 2%;
+    background-color: #a3131f;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-servicios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+    
+
+}
+
+.card {
+    text-align: center;
+    position: relative;
+}
+
+.card img {
+    margin-top: 60px;
+    width: 90%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.623);
+}
+
+/* Aquí convertimos la franja rosada en botón interactivo */
+.pink-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ffca1e; /* Rosado claro */
+    color: #000;
+    border: none;
+    width: 90%;
+    padding: 17px 0;
+    font-family: 'Montserrat', cursive;
+    font-weight: bold;
+    font-size: 2.5rem;
+    letter-spacing: -2px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.pink-banner:hover {
+    background-color: #243fd8;
+    color: #fff;
+    transform: translate(-50%, -52%) scale(1.02); /* Efecto hover */
+}
+
+.card-desc {
+    align-items: center;
+   font-family: 'Montserrat', sans-serif; 
+    justify-content: center;
+    font-size: 1rem;
+    color: #fbf6f6;
+    line-height: 1.2;
+}
+
+/* --- ADAPTACIÓN RESPONSIVE (MÓVIL) --- */
+@media (max-width: 767px) {
+    h3 {
+        font-size: 32px !important; /* Puedes cambiar este valor a 24px o 28px según prefieras */
+        margin-bottom: 20px;
+    }
+
+    /* 1. Ajuste de la cuadrícula */
+    .grid-servicios {
+        grid-template-columns: 1fr;
+        gap: 30px; /* Reducimos el espacio entre tarjetas */
+    }
+
+    /* 2. Ajuste de la tarjeta */
+    .card {
+        margin-bottom: 0; /* Eliminamos margen extra entre elementos */
+    }
+
+    /* 3. Ajuste de la imagen */
+    .card img {
+        margin-top: 10px; /* Reducimos el espacio superior de la imagen */
+        margin-bottom: 5px; /* Acercamos el texto a la base de la imagen */
+        width: 90%;        /* Un poco más pequeña para que no se sienta apretada */
+        height: 340px;     /* Altura más compacta */
+    }
+
+    /* 4. Ajuste del texto */
+    .card-desc {
+        margin-top: 5px;   /* Subimos el texto hacia arriba */
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    /* 5. Asegurar que el botón no empuje demasiado el texto */
+    .pink-banner {
+        font-size: 2rem;
+        padding: 20px 0;
+        height: 70px; /* Ajustamos la altura para que no se vea demasiado grande */
+        /* El botón está en posición absoluta, así que no suele afectar el flujo del texto, 
+           pero este ajuste mantiene el diseño compacto */
+    }
+}
+/* Card especial que ocupa todo el anch
+}
+*/
+/* ================= TESTIMONIOS ================= */
+h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: medium; 
+    color: rgb(238, 234, 234); /* Lo ponemos rojo para notar el cambio de inmediato */
+    font-size: 40px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+#testimonios {
+    padding: 80px 2%;
+  background-color: #152f85;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.testimonio-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.testimonio-item.right {
+    flex-direction: row-reverse;
+}
+
+.profile-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* Hace la imagen circular */
+    object-fit: cover;
+    margin-bottom: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    margin-left: 60px;
+}
+
+/* Botón rosa de perfiles */
+.btn-name {
+    background-color: #9643bd;
+    color: #ede8e8;
+    border: 2px solid #fff;
+    font-family: 'Montserrat', cursive;
+    font-weight: bold;
+    padding: 10px 30px;
+    margin-top: -35px;
+    margin-left: 60px;
+    border-radius: 15px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-name:hover {
+    transform: scale(1.1);
+    background-color: #e46905;
+}
+
+.text-col p{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: #f7f7f7;
+    line-height: 1.4;
+    text-align: left;
+    margin-left: -10px;
+    margin-right: 30px;
+    margin-bottom: 60px;
+}
+
+/* --- ADAPTACIÓN RESPONSIVE (MÓVIL) --- */
+@media (max-width: 767px) {
+    /* 1. Forzamos a que TODOS los testimonios se comporten igual, 
+       sin importar si en PC son 'right' o normales */
+    .testimonio-item, 
+    .testimonio-item.right {
+        display: flex;
+        flex-direction: column !important; /* !important rompe el row-reverse de PC */
+        align-items: center;
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    /* 2. Aseguramos el orden visual con 'order' */
+    .profile-col {
+        order: 1; /* La imagen siempre va primero */
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .text-col {
+        order: 2; /* El texto siempre va segundo */
+        width: 100%;
+    }
+
+    /* El resto de tus estilos para móvil... */
+    .profile-img {
+        width: 340px;
+        height: 340px;
+        margin-left: 0;
+        margin-bottom: 15px;
+    }
+
+    .btn-name {
+        margin-left: 0;
+        margin-top: -60px;
+        font-size: 1.5rem;
+    }
+
+    .text-col p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        text-align: center;
+        margin: 20px 0 0 0;
+        padding: 0 20px;
+    }
+
+    h4 {
+        font-size: 32px !important; /* Puedes cambiar este valor a 24px o 28px según prefieras */
+        margin-bottom: 20px;
+    }
+}
+
+
+
+
+
+
+/* ================= FORMULARIO ================= */
+
+h5 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: medium;
+    color: rgb(242, 235, 235); /* Lo ponemos rojo para notar el cambio de inmediato */
+    font-size: 40px; 
+    margin-top: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#formulario {
+    padding: 70px 2%;
+    background-color: #a3131f;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.form-container {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #ffa807; /* Fondo rosado del form */
+    max-width: 500px;
+    margin: 40px auto 0px auto;
+    padding: 30px;
+    border-radius: 60px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+}
+
+.row-group {
+    display: flex;
+    gap: 25px;
+}
+
+.row-group .half {
+    flex: 1;
+}
+
+/* --- ADAPTACIÓN RESPONSIVE (MÓVIL) --- */
+@media (max-width: 767px) {
+    /* 1. Formulario ocupa casi todo el ancho de la pantalla */
+    .form-container {
+        background-color: #09b83dfc;
+        max-width: 85%;      /* Ocupa casi toda la pantalla */
+        margin: 20px auto;   /* Margen superior para separación */
+        padding: 40px 25px;  /* Más padding para hacerlo más "largo" y espacioso */
+        border-radius: 40px; /* Bordes ligeramente menos redondeados por el tamaño */
+    }
+
+    /* 2. Separar campos: El "row-group" (Nombre y Teléfono) pasa a ser columna */
+    .row-group {
+        flex-direction: column; /* Cambia de fila a columna */
+        gap: 0;                 /* Elimina el hueco de la fila */
+    }
+
+    /* 3. Ajustes de inputs para que se vean más cómodos en móvil */
+    .input-group {
+        margin-bottom: 20px;    /* Espacio más cómodo entre campos */
+    }
+
+    .input-group input {
+        padding: 18px;          /* Un poco más alto para facilitar el click */
+        font-size: 16px;        /* Evita el zoom automático en iOS al hacer focus */
+    }
+
+    /* 4. Ajustar el título h4 para móvil */
+    h5 {
+        font-size: 32px;        /* Tamaño más pequeño para que no se desborde */
+        padding: 0 10px;
+        text-align: center;
+    }
+}
+
+h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 40px;        
+    margin-top: 5px;    
+    font-weight: 700;
+    color: rgb(242, 235, 235);
+    margin-bottom: 30px;    
+    text-align: center;
+}
+
+.profile-section {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    width: 100%;
+    padding: 70px 4%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #152f85;
+    box-sizing: border-box;
+}
+
+/* En MÓVIL: Apilado vertical (Título -> Imagen -> Párrafo) */
+.content-wrapper {
+    display: flex;
+    flex-direction: column; 
+    margin: 20px auto 0 auto;
+    max-width: 1000px;
+    width: 100%;
+    align-items: center;
+    gap: 30px; 
+}
+
+/* Control de la columna de la imagen en móvil */
+.content-wrapper .image-column {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.content-wrapper .image-column img {
+    display: block;
+    max-width: 100%;
+    width: 450px;
+    height: auto;
+    border-radius: 35px; 
+}
+
+/* Control del bloque de texto en móvil */
+.content-wrapper .text-column {
+    text-align: center; /* Centrado en móviles */
+    max-width: 500px;  
+    margin: 0 auto;    
+}
+
+.intro-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #f9f1f1;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.highlight-quote {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #efebeb;
+    line-height: 1.5;
+} 
+
+/* --- ADAPTACIÓN RESPONSIVE / MÓVIL (Pantallas menores a 768px) --- */
+@media (max-width: 767px) {
+    /* Aquí disminuyes el tamaño del título h6 en celulares */
+    h6 {
+        font-size: 32px !important; /* Puedes cambiar este valor a 24px o 28px según prefieras */
+        margin-bottom: 20px;
+    }
+}
+
+/* --- EN PC: Imagen a la izquierda, Párrafo a la derecha --- */
+@media (min-width: 768px) {
+    .content-wrapper {
+        flex-direction: row !important; 
+        justify-content: space-between;
+        align-items: center;
+        gap: 50px;
+    }
+
+    .content-wrapper .image-column {
+        flex: 1;
+        justify-content: flex-start !important; 
+    }
+
+    .content-wrapper .text-column {
+        flex: 1;
+        text-align: right !important; 
+        margin: 0;
+    }
+}
+
+
+/* 1. Fondo verde de toda la sección */
+
+.mi-titulo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 40px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    color: rgb(242, 235, 235);
+    text-align: center;
+    font-weight: bold;
+}
+
+.seccion-externa {
+   background-color: #a3131f;
+    padding: 70px 20px;
+    margin: 0 auto;
+    max-width: 1200px; /* Ajusta aquí el ancho máximo total de la sección */
+}
+
+/* 2. Contenedor centrado que no ocupa todo el ancho */
+.contenedor-contenido {
+    max-width: 1000px; /* Ajusta aquí el ancho máximo total de la sección */
+    margin: 0 auto;    /* Esto centra la sección en la pantalla */
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+/* 3. Estilo del Mapa (Redondeado y con tamaño fijo) */
+.columna-mapa {
+    flex: 2;
+    height: 550px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.columna-mapa iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* 4. Estilo del Texto (Ancho controlado) */
+.columna-texto p{
+    flex: 1;
+    max-width: 150px; /* Controla exactamente qué tan ancha es la caja de texto */
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+/* --- ADAPTACIÓN PARA CELULARES (Responsive) --- */
+@media (max-width: 767px) {
+
+    .mi-titulo {
+        font-size: 32px !important; /* Puedes cambiar este valor a 24px o 28px según prefieras */
+        margin-bottom: 20px;
+    }
+
+
+    .contenedor-contenido {
+        flex-direction: column; /* Cambia a columna: mapa arriba, texto abajo */
+        gap: 1px;              /* Espacio entre el mapa y el texto */
+        text-align: center;     /* Centra el texto horizontalmente */
+    }
+
+    .columna-mapa {
+        width: 90%;            /* El mapa ocupa el ancho disponible */
+        height: 450px;          /* Ajuste de altura para que no sea tan gigante en móvil */
+        flex: none;             /* Elimina el comportamiento flex anterior */
+    }
+
+    .columna-texto p {
+        max-width: 100%;        /* El texto ya no tiene límite estrecho, ocupa el ancho */
+        font-size: 0.9rem;      /* Un poco más grande para leer mejor en móvil */
+    }
+}
+
+
+
+/* ================= FOOTER ================= */
+footer {
+     background-color: #ee9d05;
+    color: #fff;
+    padding: 40px 18% 20px 18%;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    background-color: #020202;
+    color: #fff;
+    border-radius: 50%; /* Asegura que sean siempre circulares */
+    text-decoration: none;
+    font-size: 28px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.social-icons a:hover {
+    background-color: #000;
+    transform: scale(1.1);
+}
+
+.contact-email a {
+    FONT-FAMILY: 'Montserrat', sans-serif;
+    display: inline-flex; /* Permite que se alinee bien con otros elementos y respete el ancho */
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Separa un poco el icono de sobre del texto del correo */
+    padding: 0 25px; /* Margen interno a los lados para dar el espacio alargado */
+    height: 55px; /* Misma altura que tus iconos de redes sociales para que mantengan simetría */
+    background-color: #070707; /* Mismo fondo gris oscuro original */
+    color: #fff; /* Texto e icono en blanco */
+    border-radius: 50px; /* Bordes completamente redondeados (estilo píldora) */
+    text-decoration: none;
+    font-size: 18px; /* Un tamaño de letra cómodo para que el correo se lea claro */
+    font-weight: 500;
+    transition: background-color 0.3s, transform 0.2s; /* Tus mismas transiciones */
+}
+
+/* Efecto Hover idéntico al que ya manejas */
+.contact-email a:hover {
+    background-color: #2d3ab3; /* Cambia al color de tu marca cuando pasan el mouse (ej: el rosa de Creatifan) */
+    transform: translateY(-3px); /* Sutil efecto de elevación */
+}
+
+.footer-divider {
+  border: 0;
+  border-top: 1px solid #000000; /* Línea blanca fina */
+  margin: 0 0 30px 0;
+  opacity: 0.8;
+}
+
+/* ==========================================
+   ESTILOS SECCIÓN INFERIOR (Tu columna central)
+   ========================================== */
+.footer-bottom {
+    width: 100%;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Alinea los 3 bloques verticalmente al centro */
+    width: 100%;
+    gap: 30px; /* Separación equitativa idéntica entre Columna 1, 2 y 3 */
+}
+
+/* Base común para forzar ancho idéntico en las 3 columnas */
+.footer-col {
+    flex: 1 1 0; /* Asegura que las 3 columnas midan exactamente lo mismo sin deformarse */
+    width: 0;    /* Evita que el contenido interno distorsione el ancho relativo */
+}
+
+/* Columna 1: Zegel (Centrado exacto en su espacio) */
+.footer-col-zegel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.zegel-logo {
+    max-height: 95px;
+    width: auto;
+    display: block;
+}
+
+/* Columna 2: Creatifan (Centrado exacto en su espacio) */
+.footer-col-creatifan {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.creatifan-logo {
+    max-height: 40px;
+    width: auto;
+    display: block;
+}
+
+/* Columna 3: Datos personales (Alineado a la izquierda dentro de su columna) */
+.footer-col-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px; /* Separación limpia y uniforme entre cada línea de texto */
+}
+
+.copyright-text {
+    font-family: 'Poppins', sans-serif;
+    color: #1d1717;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+    text-align: left;
+}
+
+/* --- ADAPTACIÓN RESPONSIVE (MÓVIL) --- */
+@media (max-width: 767px) {
+    /* 1. Hacemos que el contenedor superior apile los elementos */
+    .footer-top {
+        flex-direction: column;
+        gap: 25px; /* Espacio entre los iconos y el botón de email */
+    }
+
+    /* 2. Forzamos al botón de email a ser grande y centrado */
+    .contact-email a {
+        width: 100%;           /* Ocupa todo el ancho disponible */
+        max-width: 320px;      /* Para que no se vea excesivamente estirado */
+        justify-content: center;
+        margin-top: 10px;      /* Separación extra superior */
+        order: 2;              /* Asegura que aparezca debajo de los iconos */
+    }
+
+    /* Opcional: Centrar también los iconos si quieres un diseño más limpio */
+    .social-icons {
+        order: 1;
+    }
+.footer-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Dos columnas iguales para los logos */
+        gap: 20px 15px;                  /* Espacio vertical y horizontal */
+        align-items: center;
+        width: 100%;
+    }
+
+    .footer-col {
+        width: 100%;
+    }
+
+    /* OPCION A: Texto arriba (Ocupa las 2 columnas) */
+    .footer-col-info {
+        grid-column: 1 / -1; /* Hace que el texto abarque toda la fila superior */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;            /* Frases compactas */
+        order: 3;           /* Se posiciona primero */
+    }
+
+    /* Logo Creatifan a la izquierda */
+    .footer-col-creatifan {
+        display: flex;
+        justify-content: center;
+        order: 2;
+    }
+
+    /* Logo Zegel a la derecha */
+    .footer-col-zegel {
+        display: flex;
+        justify-content: center;
+        order: 1;
+    }
+
+    /* Estilos del texto compacto */
+   .copyright-text {
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.15;   /* Reduce la altura de línea al mínimo legible */
+        margin: 0 !important; /* Anula cualquier margen vertical previo */
+        padding: 0;
+    }
+
+    /* Tamaños ajustados para que quepan juntos en una fila */
+    .creatifan-logo {
+        max-height: 32px;
+    }
+
+    .zegel-logo {
+        max-height: 55px;
+    }
+}

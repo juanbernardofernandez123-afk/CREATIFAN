@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creatifan - Crea tu proyecto aquí</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <head>
+
+HTML
+<nav class="top-bar">
+    <!-- Contenedor principal del logo con animación (etiqueta <a> cerrada correctamente) -->
+    <a href="#inicio" class="logo-container-animado">
+        <!-- Imagen 1: El Símbolo -->
+        <img src="estrella de creatifan@4x.png" alt="Símbolo Creatifan" class="logo-simbolo">
+        <!-- Imagen 2: La Tipografía -->
+        <img src="logo tipografia creatifan@4x.png" alt="Texto Creatifan" class="logo-texto">
+    </a>
+
+    <!-- Menú de enlaces y barritas a la derecha (en un solo bloque limpio) -->
+    <div class="nav-links">
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <a href="#inicio" class="top-link">INICIO</a>
+        <a href="#sobremi" class="top-link">SOBRE MI</a>
+        <a href="#servicios" class="top-link">SERVICIOS</a>
+        <a href="#testimonios" class="top-link">TESTIMONIOS</a>
+        <a href="#formulario" class="top-link">FORMULARIO</a>
+    </div>
+</nav>
+
+<body>
+    <section id="inicio">
+    <!-- 1. Los 3 inputs de tipo radio que guardan el estado actual -->
+    <input type="radio" name="slider-video" id="video-1" class="radio-video" checked>
+    <input type="radio" name="slider-video" id="video-2" class="radio-video">
+    <input type="radio" name="slider-video" id="video-3" class="radio-video">
+
+    <!-- 2. Los 3 videos de fondo -->
+    <video src="videocreatifanpresentación.mp4" autoplay muted loop class="videofondo v-1"></video>
+    <video src="video2.mp4" autoplay muted loop class="videofondo v-2"></video>
+    <video src="video3 2026.mp4" autoplay muted loop class="videofondo v-3"></video>
+    
+    <div class="overlay"></div>
+
+    <!-- 3. La flecha única que cambia de función dinámicamente según el video activo -->
+    <label for="video-2" class="flecha-der btn-v1" aria-label="Siguiente video">&#10095;</label>
+    <label for="video-3" class="flecha-der btn-v2" aria-label="Siguiente video">&#10095;</label>
+    <label for="video-1" class="flecha-der btn-v3" aria-label="Siguiente video">&#10095;</label>
+    
+    <div class="overlay"></div>
+
+    <!-- La flecha derecha convertida en un botón interactivo (label) -->
+    <label for="toggle-video" class="flecha-der" aria-label="Siguiente video">&#10095;</label>
+       <div class="contenido">
+            <h1>CREA TU PROYECTO AQUI</h1>
+            <p>En Creatifan creamos diseños originales y campañas creativas<br> 
+                orientadas al éxito de tu marca o empresa. Contamos<br>
+                con un área de publicidad, diseño y página web.</p>
+            <a href="https://wa.me/51976154353?text=Hola,%20me%20interesa%20tu%20servicio" target="_blank" style="text-decoration: none;">
+    <button class="btn-white" style="display: inline-flex; align-items: center; gap: 8px;">
+        <!-- Ícono SVG de WhatsApp -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+        IR AL CONTACTO
+    </button>
+</a>
+       </div>
+    </section>
+
+<section id="sobremi">
+        <div class="sobre-mi-imagen">
+            <!-- Reemplaza 'tu-foto.jpg' por la ruta de tu imagen -->
+            <img src="mipersona.png" alt="Foto de perfil">
+        </div>
+        <div class="sobre-mi-texto">
+            <h2>SOBRE MI</h2>
+            <p>
+                Hola, soy un apasionado creador de contenido y desarrollador web. Me encanta transformar ideas en proyectos digitales funcionales, atractivos y de alta calidad. Siempre estoy aprendiendo nuevas tecnologías para mejorar mis habilidades.
+            </p>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <h3>SERVICIOS</h3>
+        
+        <div class="grid-servicios">
+            <div class="card">
+    <img src="identidadvisual.jpeg" alt="Identidad Visual">
+    <a href="https://wa.me/51976154353?text=Hola,%20me%20interesa%20el%20servicio%20de%20Identidad%20Visual" 
+       class="pink-banner" 
+       target="_blank" 
+       style="text-decoration: none; display: inline-block; text-align: center;">
+        IDENTIDAD VISUAL
+    </a>
+    <p class="card-desc">Desarrollamos el diseño de logotipo y toda la línea<br>gráfica para que tu marca destaque en el mercado.</p>
+</div>
+            
+            <div class="card">
+                <img src="páginawebcreación.jpeg" alt="Página Web">
+                <a href="https://wa.me/51976154353?text=Hola,%20me%20interesa%20el%20servicio%20de%20Página%20Web" 
+                   class="pink-banner" 
+                   target="_blank" 
+                   style="text-decoration: none; display: inline-block; text-align: center;">
+                    PÁGINA WEB
+                </a>
+                <p class="card-desc">Diseñamos páginas web a tu medida, optimizadas<br>para ventas y adaptables a dispositivos móviles.</p>
+            </div>
+
+            <div class="card">
+                <img src="edicciónaudiovisual.jpeg" alt="Postproducción">
+                <a href="https://wa.me/51976154353?text=Hola,%20me%20interesa%20el%20servicio%20de%20Postproducción" 
+                   class="pink-banner" 
+                   target="_blank" 
+                   style="text-decoration: none; display: inline-block; text-align: center;">
+                    POSTPRODUCCIÓN
+                </a>
+                <p class="card-desc">Edición de videos corporativos, corrección de color<br>y efectos visuales de alta calidad para tus contenidos.</p>
+            </div>
+
+            <div class="card">
+                <img src="publicidad.jpeg" alt="Publicidades">
+                <a href="https://wa.me/51976154353?text=Hola,%20me%20interesa%20el%20servicio%20de%20Publicidades" 
+                   class="pink-banner" 
+                   target="_blank" 
+                   style="text-decoration: none; display: inline-block; text-align: center;">
+                    PUBLICIDADES
+                </a>
+                <p class="card-desc">Campañas publicitarias creativas que conectan con tu<br>público objetivo en redes sociales y medios digitales.</p>
+            </div>
+
+            <div class="card">
+                <img src="animación2d.jpeg" alt="Animación 2D">
+                <a href="https://wa.me/51976154353?text=Hola,%20me%20interesa%20el%20servicio%20de%20Animación%202D" 
+                   class="pink-banner" 
+                   target="_blank" 
+                   style="text-decoration: none; display: inline-block; text-align: center;">
+                    ANIMACIÓN 2D
+                </a>
+                <p class="card-desc">Desarrollo profesional de videos animados estilo 2D,<br>con movimientos fluidos y efectos de película.
+            </div>
+
+            <div class="card">
+                <img src="animación3d.jpeg" alt="Animación 3D">
+                <a href="https://wa.me/51976154353?text=Hola,%20me%20interesa%20el%20servicio%20de%20Animación%203D" 
+                   class="pink-banner" 
+                   target="_blank" 
+                   style="text-decoration: none; display: inline-block; text-align: center;">
+                   ANIMACIÓN 3D
+                </a>
+                <p class="card-desc">Estilo animado 3D, a través de volumen y movimientos<br>rígidos en cada animación.
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="testimonios">
+        <h4>TESTIMONIOS</h4>
+        
+       <div class="testimonio-item left">
+    <div class="profile-col">
+        <img src="perfil1mujer.jpeg" alt="Lila Perez" class="profile-img"><!-- Cambiamos <button> por <a> y añadimos el enlace del perfil -->
+        <a href="https://instagram.com/usuario_de_maria" 
+           class="btn-name" 
+           target="_blank" 
+           style="text-decoration: none; display: inline-block; text-align: center;">
+            IR A PERFIL
+        </a>
+    </div>
+    <div class="text-col">
+        <p>“Soy María Isabel. Esta página me encantó porque pude contactar al administrador de forma inmediata. Gracias a su apoyo, presenté el nuevo logo de mi empresa de electrodomésticos, logrando una identidad visual más atractiva, funcional y alineada con los valores de mi marca.”</p>
+    </div>
+</div>
+
+       <div class="testimonio-item right">
+    <div class="text-col">
+        <p>“Hola, me llamo Luis Manuel Alcántara. Contactarme a través de este sitio web fue una gran decisión. Gracias a las publicidades creativas desarrolladas por el administrador, mi negocio de pizzerías logró crecer y destacar en pocos meses, todo con un servicio de excelente calidad y a un precio accesible.”</p>
+    </div>
+    <div class="profile-col">
+        <img src="perfil2hombre.jpeg" alt="Elio Costa" class="profile-img">
+        
+        <!-- Cambiamos <button> por <a> y añadimos el enlace -->
+        <a href="https://instagram.com/usuario_de_luis" 
+           class="btn-name" 
+           target="_blank" 
+           style="text-decoration: none; display: inline-block; text-align: center;">
+            IR A PERFIL
+        </a>
+    </div>
+</div>
+
+       <div class="testimonio-item left">
+    <div class="profile-col">
+        <img src="perfil3hombre.jpeg" alt="Dilan Bravo" class="profile-img">
+        
+        <!-- Cambiamos <button> por <a> y añadimos el enlace -->
+        <a href="https://instagram.com/usuario_de_jose" 
+           class="btn-name" 
+           target="_blank" 
+           style="text-decoration: none; display: inline-block; text-align: center;">
+            IR A PERFIL
+        </a>
+    </div>
+    <div class="text-col">
+        <p>“Buenas, me llamo José Pablo. Mi marca de lavandería está creciendo gracias a la postproducción de un video publicitario realizada por el administrador. Quedé muy satisfecho con los efectos animados y el resultado final, lo que despertó el interés de muchos nuevos clientes.”</p>
+    </div>
+</div>
+    </section>
+
+    <section id="formulario">
+    <h5>FORMULARIO</h5>
+        
+        <div class="form-container">
+            <form action="#">
+                <div class="input-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre">
+                </div>
+                <div class="input-group">
+                    <label for="apellidos">Apellidos</label>
+                    <input type="text" id="apellidos" name="apellidos">
+                </div>
+                <div class="row-group">
+                    <div class="input-group half">
+                        <label for="codigo">Código</label>
+                        <input type="text" id="codigo" name="codigo">
+                    </div>
+                    <div class="input-group half">
+                        <label for="celular">Celular</label>
+                        <input type="tel" id="celular" name="celular">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo">
+                </div>
+            </form>
+        </div> 
+    </section>
+
+<section class="profile-section">
+    <h6>CONFIAME TU PROYECTO</h6>
+
+    <div class="content-wrapper">
+        <!-- La imagen queda primero para que en móvil aparezca arriba (debajo del h6) -->
+        <div class="image-column">
+            <img src="trabajando de forma honesta.png" alt="Diseñador trabajando en tableta gráfica en estudio">
+        </div>
+
+        <!-- El texto queda después para que en móvil aparezca abajo de la imagen -->
+        <div class="text-column">
+            <p class="intro-text">
+                Siempre muestro la capacidad y definición para ayudar con los proyectos gráficos de mis clientes, no solo centr&aacute;ndome en el diseño, tambi&eacute;n en sus objetivos internos, su avance profesional y directamente para que sus marcas logren perdurar.
+            </p>
+            <p class="highlight-quote">
+                "Muestra tu capacidad creativa al combinar tus recursos impulsar&aacute; la evoluci&oacute;n funcional de tu marca."
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="seccion-externa">
+    <h3 class="mi-titulo">ENCUENTRANOS AHORA</h3>
+
+    <div class="contenedor-contenido">
+        <!-- Mapa -->
+        <div class="columna-mapa">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d249743.68803786347!2d-76.98777915!3d-12.0266383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c5f619ee3ec7%3A0x14206cb9cc452e4a!2sLima!5e0!3m2!1ses!2spe!4v1783817971244!5m2!1ses!2spe" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <!-- Texto -->
+        <div class="columna-texto">
+            <p>Encuentra las agencias de diseño más interesantes que pueden existir en Lima, encuentra una oportunidad, en caso de que hayas estudiado la carrera para poner tus conocimientos y volverte un profesional creativo como nosotros.</p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
+
+    <footer>
+        <div class="footer-top">
+    <div class="social-icons">
+        <!-- Enlace a Facebook -->
+        <a href="https://www.facebook.com/tupagina" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+        
+        <!-- Enlace a tu WhatsApp de Perú (recuerda cambiar los 999999999 por tu número) -->
+        <a href="https://wa.me/51999999999?text=Hola%20Creatifan,%20vengo%20de%20la%20página%20web" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        
+        <!-- Enlace a Instagram -->
+        <a href="https://www.instagram.com/tupagina" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        
+        <!-- Enlace a TikTok -->
+        <a href="https://www.tiktok.com/@tupagina" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+    </div>
+    
+    <div class="contact-email">
+    <!-- Este link abre directamente Gmail web con tu correo ya puesto en el destinatario -->
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=creatifan@gmail.com&su=Consulta%20desde%20la%20Web" 
+       target="_blank" 
+       style="text-decoration: none; color: inherit;">
+        <i class="fa-solid fa-envelope"></i> creatifan@gmail.com
+    </a>
+</div>
+</div>
+      <hr class="footer-divider">
+
+  <div class="footer-bottom">
+    <div class="footer-columns">
+      <!-- Columna 1: Zegel (Izquierda) -->
+      <div class="footer-col footer-col-zegel">
+        <img src="Zegel-logo-2023.svg.webp" alt="Zegel Logo" class="zegel-logo">
+      </div>
+
+      <!-- Columna 2: Creatifan (Centro) -->
+      <div class="footer-col footer-col-creatifan">
+        <img src="creatifan logo 2026 footer@4x.png" alt="Creatifan Logo" class="creatifan-logo">
+      </div>
+
+      <!-- Columna 3: Información (Derecha) -->
+      <div class="footer-col footer-col-info">
+        <p class="copyright-text">Copyright 2026© Todos los derechos reservados</p>
+        <p class="copyright-text">Hecho por Juan Bernardo Fernández Olivares</p>
+        <p class="copyright-text">Diseño y Gestión de Marcas</p>
+        <p class="copyright-text">Séptimo ciclo</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.querySelector('.top-bar').classList.toggle('active');
+    }
+
+    // Cierra el menú al hacer clic en un enlace para una mejor experiencia
+    document.querySelectorAll('.top-link').forEach(link => {
+        link.addEventListener('click', () => {
+            document.querySelector('.top-bar').classList.remove('active');
+        });
+    });
+</script>
+</body>
+</html>
